@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart Task Analyzer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="input-section">
+      <h1>Smart Task Analyzer</h1>
+
+      <form id="taskForm">
+        <h2>Add Task</h2>
+        <input type="text" id="title" placeholder="Title" required />
+        <input type="date" id="due_date" required />
+        <input type="number" id="estimated_hours" placeholder="Hours" min="1" />
+        <input type="number" id="importance" placeholder="Importance (1–10)" min="1" max="10" />
+        <input type="text" id="external_id" placeholder="External ID (e.g. T1)" required />
+        <input type="text" id="dependencies" placeholder="Dependencies (comma IDs)" />
+        <button type="submit">Add Task</button>
+      </form>
+
+      <h3>Current Tasks (JSON)</h3>
+      <textarea id="taskInput" rows="10"></textarea>
+
+      <label for="strategy">Sorting Strategy:</label>
+      <select id="strategy">
+        <option value="smart_balance">Smart Balance</option>
+        <option value="fastest_wins">Fastest Wins</option>
+        <option value="high_impact">High Impact</option>
+        <option value="deadline_driven">Deadline Driven</option>
+      </select>
+
+      <button id="analyzeBtn">Analyze Tasks</button>
+    </section>
+
+    <section class="output-section">
+      <h2>Results</h2>
+      <div id="warnings"></div>
+      <div id="results"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
